@@ -31,8 +31,9 @@
                     Add Question
                 </button>
                 <div class="hidden md:flex items-center gap-4 text-sm font-medium">
-                    <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">Login</a>
-                    <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">Register</a>
+                    <a href="/feed" class="text-gray-600 hover:text-gray-900 transition-colors">Feed</a>
+                    <a href="/login" class="text-gray-600 hover:text-gray-900 transition-colors">Login</a>
+                    <a href="/register" class="text-gray-600 hover:text-gray-900 transition-colors">Register</a>
                 </div>
 
                 <!-- Mobile menu button -->
