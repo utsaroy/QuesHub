@@ -10,6 +10,14 @@ Route::get('/feed', function () {
     return view('feed');
 });
 
+Route::get('/question', function () {
+    return view('question');
+});
+
+Route::get('/profile', function () {
+    return view('profile');
+});
+
 Route::get('/login', function () {
     return view('auth.login');
 });

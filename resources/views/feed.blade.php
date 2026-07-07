@@ -25,17 +25,11 @@
                         <!-- Voting Column -->
                         <div class="flex flex-col items-center gap-2">
                             <button class="text-gray-400 hover:text-red-500">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7">
-                                    </path>
-                                </svg>
+                                <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=p4GKpK6kR11d&format=png&color=FA5252" alt="">
                             </button>
                             <span class="font-bold text-gray-700">42</span>
                             <button class="text-gray-400 hover:text-blue-500">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M19 9l-7 7-7-7"></path>
-                                </svg>
+                                <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=wWIe68VyU6Qt&format=png&color=FA5252" alt="">
                             </button>
                         </div>
 
@@ -65,21 +59,11 @@
                                 </div>
                                 <div class="flex items-center gap-4 text-sm text-gray-500">
                                     <span class="flex items-center gap-1">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z">
-                                            </path>
-                                        </svg>
+                                        <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=61637&format=png&color=FA5252" alt="">
                                         5 Answers
                                     </span>
                                     <span class="flex items-center gap-1">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
-                                            </path>
-                                        </svg>
+                                        <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=85130&format=png&color=FA5252" alt="">
                                         120 Views
                                     </span>
                                 </div>
@@ -94,17 +78,11 @@
                     <div class="flex gap-4">
                         <div class="flex flex-col items-center gap-2">
                             <button class="text-gray-400 hover:text-red-500">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7">
-                                    </path>
-                                </svg>
+                                <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=p4GKpK6kR11d&format=png&color=FA5252" alt="">
                             </button>
                             <span class="font-bold text-gray-700">15</span>
                             <button class="text-gray-400 hover:text-blue-500">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M19 9l-7 7-7-7"></path>
-                                </svg>
+                                <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=wWIe68VyU6Qt&format=png&color=FA5252" alt="">
                             </button>
                         </div>
 
@@ -133,21 +111,11 @@
                                 </div>
                                 <div class="flex items-center gap-4 text-sm text-gray-500">
                                     <span class="flex items-center gap-1">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z">
-                                            </path>
-                                        </svg>
+                                        <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=61637&format=png&color=FA5252" alt="">
                                         8 Answers
                                     </span>
                                     <span class="flex items-center gap-1">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
-                                            </path>
-                                        </svg>
+                                        <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=85130&format=png&color=FA5252" alt="">
                                         250 Views
                                     </span>
                                 </div>

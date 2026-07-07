@@ -16,11 +16,7 @@
                         class="w-full bg-gray-100 border-transparent focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-200 rounded-full py-2 pl-10 pr-4 block text-sm transition-colors"
                         placeholder="Search QuesHub...">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd"
-                                d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
-                                clip-rule="evenodd" />
-                        </svg>
+                        <img class="h-5 w-5 opacity-50" src="https://img.icons8.com/?size=100&id=132&format=png&color=000000" alt="">
                     </div>
                 </div>
             </div>
@@ -39,10 +35,7 @@
                 <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
                     <button class="text-gray-500 hover:text-gray-900">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
+                        <img class="h-6 w-6 opacity-50" src="https://img.icons8.com/?size=100&id=364&format=png&color=000000" alt="">
                     </button>
                 </div>
             </div>
