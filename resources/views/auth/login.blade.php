@@ -10,20 +10,37 @@
             <p class="text-gray-500 text-sm mt-2">Please login to your account</p>
         </div>
 
-        <form action="#" method="POST" class="space-y-6">
+        <!-- Session Status -->
+        @if (session('status'))
+            <div class="mb-4 font-medium text-sm text-green-600">
+                {{ session('status') }}
+            </div>
+        @endif
+
+        <form action="{{ route('login') }}" method="POST" class="space-y-6">
+            @csrf
+            
             <!-- Email -->
             <div>
                 <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500 outline-none transition-colors" placeholder="you@example.com" required>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500 outline-none transition-colors" placeholder="you@example.com" required autofocus>
+                @error('email')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Password -->
             <div>
                 <div class="flex items-center justify-between mb-1">
                     <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
-                    <a href="#" class="text-sm font-medium text-red-600 hover:text-red-500">Forgot password?</a>
+                    @if (Route::has('password.request'))
+                        <a href="{{ route('password.request') }}" class="text-sm font-medium text-red-600 hover:text-red-500">Forgot password?</a>
+                    @endif
                 </div>
-                <input type="password" id="password" name="password" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500 outline-none transition-colors" placeholder="••••••••" required>
+                <input type="password" id="password" name="password" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500 outline-none transition-colors" placeholder="••••••••" required autocomplete="current-password">
+                @error('password')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Remember Me -->
@@ -40,7 +57,7 @@
 
         <div class="mt-6 text-center text-sm text-gray-600">
             Don't have an account? 
-            <a href="/register" class="font-medium text-red-600 hover:text-red-500">Sign up now</a>
+            <a href="{{ route('register') }}" class="font-medium text-red-600 hover:text-red-500">Sign up now</a>
         </div>
     </div>
 </div>
