@@ -7,13 +7,12 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/feed', function () {
-    return view('feed');
-})->middleware(['auth', 'verified'])->name('feed');
+use App\Http\Controllers\QuestionController;
 
-Route::get('/question', function () {
-    return view('question');
-})->middleware(['auth', 'verified'])->name('question');
+Route::get('/feed', [QuestionController::class, 'index'])->middleware(['auth', 'verified'])->name('feed');
+Route::get('/questions/create', [QuestionController::class, 'create'])->middleware(['auth', 'verified'])->name('questions.create');
+Route::post('/questions', [QuestionController::class, 'store'])->middleware(['auth', 'verified'])->name('questions.store');
+Route::get('/questions/{question}', [QuestionController::class, 'show'])->middleware(['auth', 'verified'])->name('questions.show');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

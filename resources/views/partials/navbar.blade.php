@@ -22,10 +22,10 @@
             </div>
 
             <div class="flex items-center gap-4">
-                <button
-                    class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors hidden sm:block">
+                <a href="{{ route('questions.create') }}"
+                    class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors hidden sm:block text-center">
                     Add Question
-                </button>
+                </a>
                 <div class="hidden md:flex items-center gap-4 text-sm font-medium">
                     <a href="/feed" class="text-gray-600 hover:text-gray-900 transition-colors">Feed</a>
                     <a href="/login" class="text-gray-600 hover:text-gray-900 transition-colors">Login</a>
