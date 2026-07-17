@@ -8,11 +8,13 @@ Route::get('/', function () {
 });
 
 use App\Http\Controllers\QuestionController;
+use App\Http\Controllers\AnswerController;
 
 Route::get('/feed', [QuestionController::class, 'index'])->middleware(['auth', 'verified'])->name('feed');
 Route::get('/questions/create', [QuestionController::class, 'create'])->middleware(['auth', 'verified'])->name('questions.create');
 Route::post('/questions', [QuestionController::class, 'store'])->middleware(['auth', 'verified'])->name('questions.store');
 Route::get('/questions/{question}', [QuestionController::class, 'show'])->middleware(['auth', 'verified'])->name('questions.show');
+Route::post('/questions/{question}/answers', [AnswerController::class, 'store'])->middleware(['auth', 'verified'])->name('answers.store');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

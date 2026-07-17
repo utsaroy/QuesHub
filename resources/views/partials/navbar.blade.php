@@ -27,9 +27,20 @@
                     Add Question
                 </a>
                 <div class="hidden md:flex items-center gap-4 text-sm font-medium">
-                    <a href="/feed" class="text-gray-600 hover:text-gray-900 transition-colors">Feed</a>
-                    <a href="/login" class="text-gray-600 hover:text-gray-900 transition-colors">Login</a>
-                    <a href="/register" class="text-gray-600 hover:text-gray-900 transition-colors">Register</a>
+                    <a href="{{ route('feed') }}" class="text-gray-600 hover:text-gray-900 transition-colors">Feed</a>
+                    @auth
+                        <a href="{{ route('profile.edit') }}" class="text-gray-600 hover:text-gray-900 transition-colors flex items-center gap-2">
+                            <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=random" alt="Avatar" class="w-6 h-6 rounded-full">
+                            {{ Auth::user()->name }}
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                            @csrf
+                            <button type="submit" class="text-gray-600 hover:text-red-600 transition-colors">Logout</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}" class="text-gray-600 hover:text-gray-900 transition-colors">Login</a>
+                        <a href="{{ route('register') }}" class="text-gray-600 hover:text-gray-900 transition-colors">Register</a>
+                    @endauth
                 </div>
 
                 <!-- Mobile menu button -->

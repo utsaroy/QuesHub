@@ -72,13 +72,83 @@
                 </div>
             </div>
 
-            <!-- Answers Section (Hidden for now) -->
-            {{--
-            <h2 class="text-xl font-bold text-gray-900 mb-4">5 Answers</h2>
-            ...
-            --}}
-            <div class="mt-8 text-center text-gray-500 bg-gray-50 py-8 rounded-lg border border-gray-100">
-                <p>Answers are currently disabled for this phase of development.</p>
+            <!-- Answers Section -->
+            @if (session('success'))
+                <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-md mb-6 text-sm">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            <h2 class="text-xl font-bold text-gray-900 mb-4">{{ $question->answers->count() }} Answers</h2>
+
+            <div class="space-y-6 mb-8">
+                @forelse ($question->answers as $answer)
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center gap-2">
+                                <button class="text-gray-400 hover:text-red-500">
+                                    <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=p4GKpK6kR11d&format=png&color=FA5252" alt="">
+                                </button>
+                                <span class="font-bold text-gray-700">0</span>
+                                <button class="text-gray-400 hover:text-blue-500">
+                                    <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=wWIe68VyU6Qt&format=png&color=FA5252" alt="">
+                                </button>
+                            </div>
+
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-2">
+                                        <img src="https://ui-avatars.com/api/?name={{ urlencode($answer->user->name) }}&background=random"
+                                            alt="Avatar" class="w-8 h-8 rounded-full">
+                                        <div>
+                                            <a href="/profile"
+                                                class="font-bold text-sm text-gray-900 hover:text-red-600">{{ $answer->user->name }}</a>
+                                            <p class="text-xs text-gray-500">Answered {{ $answer->created_at->diffForHumans() }}</p>
+                                        </div>
+                                    </div>
+                                    @if ($answer->is_best_answer)
+                                    <span
+                                        class="bg-green-100 text-green-700 px-2 py-1 rounded-md text-xs font-bold flex items-center gap-1">
+                                        <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=59830&format=png&color=FA5252" alt="">
+                                        Best Answer
+                                    </span>
+                                    @endif
+                                </div>
+
+                                <div class="prose max-w-none text-gray-700 text-sm mb-4 whitespace-pre-wrap">{{ $answer->body }}</div>
+
+                                <div class="flex gap-4 text-xs font-medium text-gray-500 mt-2">
+                                    <button class="hover:text-red-600 transition-colors">Reply</button>
+                                    <button class="hover:text-gray-900 transition-colors">Report</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-100 text-center text-gray-500">
+                        No answers yet. Be the first to answer!
+                    </div>
+                @endforelse
+            </div>
+
+            <!-- Write Answer Form -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Your Answer</h3>
+                <form action="{{ route('answers.store', $question) }}" method="POST">
+                    @csrf
+                    <textarea name="body" rows="6" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500 outline-none transition-colors mb-4 resize-none"
+                        placeholder="Write your answer here... Be descriptive and helpful!">{{ old('body') }}</textarea>
+                    @error('body')
+                        <p class="text-red-500 text-xs mt-1 mb-4">{{ $message }}</p>
+                    @enderror
+                    <div class="flex justify-end">
+                        <button type="submit"
+                            class="bg-red-600 text-white px-6 py-2.5 rounded-md font-medium hover:bg-red-700 transition-colors shadow-sm">
+                            Post Answer
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
 
