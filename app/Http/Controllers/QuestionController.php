@@ -30,7 +30,19 @@ class QuestionController extends Controller
         }
 
         $questions = $query->paginate(10)->appends(['q' => $search, 'sort' => $sort]);
-        return view('feed', compact('questions'));
+        
+        // Fetch Sidebar Data
+        $popularTags = \App\Models\Tag::withCount('questions')
+            ->orderByDesc('questions_count')
+            ->take(5)
+            ->get();
+            
+        $topContributors = \App\Models\User::withCount('answers')
+            ->orderByDesc('answers_count')
+            ->take(5)
+            ->get();
+
+        return view('feed', compact('questions', 'popularTags', 'topContributors'));
     }
 
     public function create()
@@ -77,7 +89,8 @@ class QuestionController extends Controller
             'user',
             'tags',
             'answers' => function ($query) {
-                $query->withSum('votes', 'type');
+                $query->orderByDesc('is_best_answer')
+                      ->withSum('votes', 'type');
             },
             'answers.user'
         ]);
@@ -87,5 +100,19 @@ class QuestionController extends Controller
         $question->increment('views');
 
         return view('question', compact('question'));
+    }
+
+    public function destroy(Question $question)
+    {
+        if (\Illuminate\Support\Facades\Auth::id() !== $question->user_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // Delete associated votes manually since polymorphic relations don't cascade natively
+        $question->votes()->delete();
+        
+        $question->delete();
+
+        return redirect()->route('feed')->with('success', 'Question deleted successfully.');
     }
 }

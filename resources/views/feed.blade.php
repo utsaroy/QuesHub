@@ -11,11 +11,14 @@
                     {{ request('q') ? 'Search results for "'.request('q').'"' : 'Recent Questions' }}
                 </h1>
                 <div class="flex gap-2">
-                    <button
-                        class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-300">Newest</button>
-                    <button
-                        class="bg-white text-gray-600 px-4 py-2 rounded-md border border-gray-200 text-sm font-medium hover:bg-gray-50">Most
-                        Voted</button>
+                    <a href="{{ route('feed', ['q' => request('q'), 'sort' => 'newest']) }}"
+                        class="{{ request('sort', 'newest') === 'newest' ? 'bg-gray-200 text-gray-700' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50' }} px-4 py-2 rounded-md text-sm font-medium transition-colors">
+                        Newest
+                    </a>
+                    <a href="{{ route('feed', ['q' => request('q'), 'sort' => 'votes']) }}"
+                        class="{{ request('sort') === 'votes' ? 'bg-gray-200 text-gray-700' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50' }} px-4 py-2 rounded-md text-sm font-medium transition-colors">
+                        Most Voted
+                    </a>
                 </div>
             </div>
 
@@ -51,9 +54,11 @@
                             <!-- Content -->
                             <div class="flex-1">
                                 <div class="flex items-center gap-2 mb-2 text-xs text-gray-500">
-                                    <img src="https://ui-avatars.com/api/?name={{ urlencode($question->user->name) }}&background=random" alt="Avatar"
-                                        class="w-6 h-6 rounded-full">
-                                    <span class="font-medium text-gray-700">{{ $question->user->name }}</span>
+                                    <a href="{{ route('users.show', $question->user) }}">
+                                        <img src="https://ui-avatars.com/api/?name={{ urlencode($question->user->name) }}&background=random" alt="Avatar"
+                                            class="w-6 h-6 rounded-full">
+                                    </a>
+                                    <a href="{{ route('users.show', $question->user) }}" class="font-medium text-gray-700 hover:text-red-600 transition-colors">{{ $question->user->name }}</a>
                                     <span>•</span>
                                     <span>{{ $question->created_at->diffForHumans() }}</span>
                                 </div>
@@ -71,7 +76,7 @@
                                     <div class="flex items-center gap-4 text-sm text-gray-500">
                                         <span class="flex items-center gap-1">
                                             <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=61637&format=png&color=FA5252" alt="">
-                                            0 Answers
+                                            {{ $question->answers_count }} Answers
                                         </span>
                                         <span class="flex items-center gap-1">
                                             <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=85130&format=png&color=FA5252" alt="">
@@ -101,43 +106,34 @@
             <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-6">
                 <h3 class="text-lg font-bold text-gray-900 mb-4">Popular Topics</h3>
                 <div class="flex flex-wrap gap-2">
-                    <a href="#"
-                        class="bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-700 px-3 py-1.5 rounded-full text-sm font-medium transition-colors">Technology
-                        (120)</a>
-                    <a href="#"
-                        class="bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-700 px-3 py-1.5 rounded-full text-sm font-medium transition-colors">Programming
-                        (85)</a>
-                    <a href="#"
-                        class="bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-700 px-3 py-1.5 rounded-full text-sm font-medium transition-colors">Science
-                        (64)</a>
-                    <a href="#"
-                        class="bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-700 px-3 py-1.5 rounded-full text-sm font-medium transition-colors">Mathematics
-                        (42)</a>
-                    <a href="#"
-                        class="bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-700 px-3 py-1.5 rounded-full text-sm font-medium transition-colors">History
-                        (30)</a>
+                    @forelse ($popularTags as $tag)
+                        <a href="{{ route('feed', ['q' => $tag->name]) }}"
+                            class="bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-700 px-3 py-1.5 rounded-full text-sm font-medium transition-colors">
+                            {{ $tag->name }} ({{ $tag->questions_count }})
+                        </a>
+                    @empty
+                        <span class="text-sm text-gray-500">No topics yet.</span>
+                    @endforelse
                 </div>
             </div>
 
             <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
                 <h3 class="text-lg font-bold text-gray-900 mb-4">Top Contributors</h3>
                 <div class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <img src="https://ui-avatars.com/api/?name=Rupam+Bose&background=random" alt="Avatar"
-                            class="w-10 h-10 rounded-full">
-                        <div>
-                            <p class="text-sm font-bold text-gray-900">Rupom Bose</p>
-                            <p class="text-xs text-gray-500">2.5k Reputation</p>
+                    @forelse ($topContributors as $contributor)
+                        <div class="flex items-center gap-3">
+                            <a href="{{ route('users.show', $contributor) }}">
+                                <img src="https://ui-avatars.com/api/?name={{ urlencode($contributor->name) }}&background=random" alt="Avatar"
+                                    class="w-10 h-10 rounded-full hover:opacity-80 transition-opacity">
+                            </a>
+                            <div>
+                                <a href="{{ route('users.show', $contributor) }}" class="text-sm font-bold text-gray-900 hover:text-red-600 transition-colors">{{ $contributor->name }}</a>
+                                <p class="text-xs text-gray-500">{{ $contributor->answers_count }} Answers</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <img src="https://ui-avatars.com/api/?name=Mehedi+Hasan&background=random" alt="Avatar"
-                            class="w-10 h-10 rounded-full">
-                        <div>
-                            <p class="text-sm font-bold text-gray-900">Mehedi Hasan</p>
-                            <p class="text-xs text-gray-500">1.8k Reputation</p>
-                        </div>
-                    </div>
+                    @empty
+                        <span class="text-sm text-gray-500">No contributors yet.</span>
+                    @endforelse
                 </div>
             </div>
         </div>

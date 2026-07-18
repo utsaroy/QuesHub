@@ -38,15 +38,12 @@
                                 <img src="https://ui-avatars.com/api/?name={{ urlencode($question->user->name) }}&background=random" alt="Avatar"
                                     class="w-10 h-10 rounded-full">
                                 <div>
-                                    <a href="/profile" class="font-bold text-gray-900 hover:text-red-600">{{ $question->user->name }}</a>
+                                    <a href="{{ route('users.show', $question->user) }}" class="font-bold text-gray-900 hover:text-red-600">{{ $question->user->name }}</a>
                                     <p class="text-xs text-gray-500">Asked {{ $question->created_at->diffForHumans() }}</p>
                                 </div>
                             </div>
                             <div class="text-gray-400">
-                                <button class="hover:text-gray-600 p-1">
-                                    <img class="w-5 h-5"
-                                        src="https://img.icons8.com/?size=100&id=102729&format=png&color=FA5252" alt="">
-                                </button>
+                               
                             </div>
                         </div>
 
@@ -64,19 +61,25 @@
                             <span class="flex items-center gap-1">
                                 <img class="w-5 h-5" src="https://img.icons8.com/?size=100&id=61637&format=png&color=FA5252"
                                     alt="">
-                                0 Answers
+                                {{ $question->answers->count() }} Answers
                             </span>
                             <span class="flex items-center gap-1">
                                 <img class="w-5 h-5" src="https://img.icons8.com/?size=100&id=85130&format=png&color=FA5252"
                                     alt="">
                                 {{ $question->views }} Views
                             </span>
-                            <button
-                                class="flex items-center gap-1 hover:text-red-600 ml-auto font-medium text-red-500 transition-colors">
-                                <img class="w-5 h-5"
-                                    src="https://img.icons8.com/?size=100&id=100038&format=png&color=FA5252" alt="">
-                                Share
-                            </button>
+                            @auth
+                                @if(Auth::id() === $question->user_id)
+                                    <form action="{{ route('questions.destroy', $question) }}" method="POST" class="ml-auto" onsubmit="return confirm('Are you sure you want to delete this question?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="flex items-center gap-1 font-medium text-red-500 hover:text-red-700 transition-colors">
+                                            <img class="w-5 h-5" src="https://img.icons8.com/?size=100&id=67884&format=png&color=FA5252" alt="">
+                                            Delete Question
+                                        </button>
+                                    </form>
+                                @endif
+                            @endauth
                         </div>
                     </div>
                 </div>
@@ -119,25 +122,47 @@
                                         <img src="https://ui-avatars.com/api/?name={{ urlencode($answer->user->name) }}&background=random"
                                             alt="Avatar" class="w-8 h-8 rounded-full">
                                         <div>
-                                            <a href="/profile"
+                                            <a href="{{ route('users.show', $answer->user) }}"
                                                 class="font-bold text-sm text-gray-900 hover:text-red-600">{{ $answer->user->name }}</a>
                                             <p class="text-xs text-gray-500">Answered {{ $answer->created_at->diffForHumans() }}</p>
                                         </div>
                                     </div>
                                     @if ($answer->is_best_answer)
-                                    <span
-                                        class="bg-green-100 text-green-700 px-2 py-1 rounded-md text-xs font-bold flex items-center gap-1">
-                                        <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=59830&format=png&color=FA5252" alt="">
-                                        Best Answer
-                                    </span>
+                                        <span class="bg-green-100 text-green-700 px-2 py-1 rounded-md text-xs font-bold flex items-center gap-1">
+                                            <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=63262&format=png&color=16A34A" alt="">
+                                            Best Answer
+                                        </span>
+                                    @else
+                                        @auth
+                                            @if(Auth::id() === $question->user_id)
+                                                <form action="{{ route('answers.best', $answer) }}" method="POST">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                    <button type="submit" class="text-xs font-bold text-gray-500 hover:text-green-600 transition-colors border border-gray-300 hover:border-green-600 px-2 py-1 rounded-md flex items-center gap-1">
+                                                        <img class="w-4 h-4 opacity-50 hover:opacity-100" src="https://img.icons8.com/?size=100&id=63262&format=png&color=000000" alt="">
+                                                        Mark as Best
+                                                    </button>
+                                                </form>
+                                            @endif
+                                        @endauth
                                     @endif
                                 </div>
 
                                 <div class="prose max-w-none text-gray-700 text-sm mb-4 whitespace-pre-wrap">{{ $answer->body }}</div>
 
                                 <div class="flex gap-4 text-xs font-medium text-gray-500 mt-2">
-                                    <button class="hover:text-red-600 transition-colors">Reply</button>
-                                    <button class="hover:text-gray-900 transition-colors">Report</button>
+                                    @auth
+                                        @if(Auth::id() === $answer->user_id)
+                                            <form action="{{ route('answers.destroy', $answer) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this answer?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="hover:text-red-600 transition-colors text-red-500 flex items-center gap-1">
+                                                    <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=67884&format=png&color=FA5252" alt="">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        @endif
+                                    @endauth
                                 </div>
                             </div>
                         </div>
@@ -173,45 +198,29 @@
         <!-- Sidebar -->
         <div class="lg:w-1/4">
             <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-6 text-center">
-                <img src="https://ui-avatars.com/api/?name=Taki+Tahmid&background=random" alt="Avatar"
-                    class="w-20 h-20 rounded-full mx-auto mb-3">
-                <h3 class="text-lg font-bold text-gray-900">Taki Tahmid</h3>
-                <p class="text-sm text-gray-500 mb-4">Web Developer Student</p>
+                <a href="{{ route('users.show', $question->user) }}">
+                    <img src="https://ui-avatars.com/api/?name={{ urlencode($question->user->name) }}&background=random" alt="Avatar"
+                        class="w-20 h-20 rounded-full mx-auto mb-3 hover:opacity-80 transition-opacity">
+                </a>
+                <h3 class="text-lg font-bold text-gray-900">
+                    <a href="{{ route('users.show', $question->user) }}" class="hover:text-red-600 transition-colors">{{ $question->user->name }}</a>
+                </h3>
+                <p class="text-sm text-gray-500 mb-4">QuesHub Member</p>
                 <div class="flex justify-center gap-4 text-sm font-medium mb-4">
                     <div class="text-center">
-                        <span class="block text-gray-900">12</span>
+                        <span class="block text-gray-900">{{ $question->user->questions()->count() }}</span>
                         <span class="text-gray-500 text-xs">Questions</span>
                     </div>
                     <div class="text-center">
-                        <span class="block text-gray-900">45</span>
+                        <span class="block text-gray-900">{{ $question->user->answers()->count() }}</span>
                         <span class="text-gray-500 text-xs">Answers</span>
                     </div>
                 </div>
-                <a href="/profile"
+                <a href="{{ route('users.show', $question->user) }}"
                     class="block w-full py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-md text-sm font-medium transition-colors">View
                     Profile</a>
             </div>
 
-            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-                <h3 class="text-lg font-bold text-gray-900 mb-4">Related Questions</h3>
-                <div class="space-y-4">
-                    <a href="#" class="block group">
-                        <h4 class="text-sm font-bold text-gray-800 group-hover:text-red-600 mb-1">How to setup Vue with
-                            Laravel Breeze?</h4>
-                        <p class="text-xs text-gray-500">15 Answers • 342 Views</p>
-                    </a>
-                    <a href="#" class="block group">
-                        <h4 class="text-sm font-bold text-gray-800 group-hover:text-red-600 mb-1">Understanding Middleware
-                            in Laravel</h4>
-                        <p class="text-xs text-gray-500">8 Answers • 120 Views</p>
-                    </a>
-                    <a href="#" class="block group">
-                        <h4 class="text-sm font-bold text-gray-800 group-hover:text-red-600 mb-1">Best way to structure
-                            controllers?</h4>
-                        <p class="text-xs text-gray-500">22 Answers • 560 Views</p>
-                    </a>
-                </div>
-            </div>
         </div>
     </div>
 @endsection

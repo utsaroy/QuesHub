@@ -43,11 +43,7 @@
                 @enderror
             </div>
 
-            <!-- Remember Me -->
-            <div class="flex items-center">
-                <input type="checkbox" id="remember" name="remember" class="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded">
-                <label for="remember" class="ml-2 block text-sm text-gray-700">Remember me</label>
-            </div>
+
 
             <!-- Submit -->
             <button type="submit" class="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors">

@@ -8,12 +8,12 @@
             <div class="floating-shape shape-1"></div>
             <div class="floating-shape shape-2"></div>
 
-            <div class="hero-content">
+            <div class="hero-content text-center py-20 px-4">
                 <h1 class="text-5xl font-extrabold text-gray-900 mb-6 tracking-tight">
                     Welcome to <span class="text-red-600">QuesHub</span>
                 </h1>
                 <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto h-12">
-                    The best place to <span id="typewriter" class="font-semibold text-red-500 typewriter-text"></span>
+                    The best place to Ask<span id="typewriter" class="font-semibold text-red-500 typewriter-text"></span>
                 </p>
 
                 <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
