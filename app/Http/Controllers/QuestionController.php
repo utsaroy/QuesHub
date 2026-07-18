@@ -10,7 +10,7 @@ class QuestionController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Question::with(['user', 'tags'])->withSum('votes', 'type');
+        $query = Question::with(['user', 'tags'])->withCount('answers')->withSum('votes', 'type');
 
         if ($search = $request->input('q')) {
             $query->where(function ($q) use ($search) {
@@ -22,7 +22,14 @@ class QuestionController extends Controller
             });
         }
 
-        $questions = $query->latest()->paginate(10)->appends(['q' => $search]);
+        $sort = $request->input('sort', 'newest');
+        if ($sort === 'votes') {
+            $query->orderByDesc('votes_sum_type')->latest();
+        } else {
+            $query->latest();
+        }
+
+        $questions = $query->paginate(10)->appends(['q' => $search, 'sort' => $sort]);
         return view('feed', compact('questions'));
     }
 
