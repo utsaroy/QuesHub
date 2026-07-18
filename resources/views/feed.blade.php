@@ -28,14 +28,22 @@
                     <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 hover:border-red-300 transition-colors">
                         <div class="flex gap-4">
                             <!-- Voting Column -->
-                            <div class="flex flex-col items-center gap-2">
-                                <button class="text-gray-400 hover:text-red-500">
-                                    <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=p4GKpK6kR11d&format=png&color=FA5252" alt="">
-                                </button>
-                                <span class="font-bold text-gray-700">0</span>
-                                <button class="text-gray-400 hover:text-blue-500">
-                                    <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=wWIe68VyU6Qt&format=png&color=FA5252" alt="">
-                                </button>
+                            <div class="flex flex-col items-center gap-1">
+                                <form action="{{ route('questions.vote', $question) }}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="type" value="1">
+                                    <button type="submit" class="text-gray-400 hover:text-red-500">
+                                        <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=p4GKpK6kR11d&format=png&color=FA5252" alt="">
+                                    </button>
+                                </form>
+                                <span class="font-bold text-gray-700">{{ $question->votes_sum_type ?? 0 }}</span>
+                                <form action="{{ route('questions.vote', $question) }}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="type" value="-1">
+                                    <button type="submit" class="text-gray-400 hover:text-blue-500">
+                                        <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=wWIe68VyU6Qt&format=png&color=FA5252" alt="">
+                                    </button>
+                                </form>
                             </div>
 
                             <!-- Content -->
@@ -53,8 +61,10 @@
                                 <p class="text-gray-600 text-sm mb-4 line-clamp-2">{{ Str::limit($question->body, 200) }}</p>
 
                                 <div class="flex items-center justify-between">
-                                    <div class="flex gap-2">
-                                        <!-- Tags will go here later -->
+                                    <div class="flex flex-wrap gap-2">
+                                        @foreach ($question->tags as $tag)
+                                            <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-md text-xs font-medium">{{ $tag->name }}</span>
+                                        @endforeach
                                     </div>
                                     <div class="flex items-center gap-4 text-sm text-gray-500">
                                         <span class="flex items-center gap-1">

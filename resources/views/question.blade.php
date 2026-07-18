@@ -11,16 +11,24 @@
             <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-6">
                 <div class="flex gap-4">
                     <!-- Question Voting -->
-                    <div class="flex flex-col items-center gap-2">
-                        <button class="text-gray-400 hover:text-red-500">
-                            <img class="w-8 h-8"
-                                src="https://img.icons8.com/?size=100&id=p4GKpK6kR11d&format=png&color=FA5252" alt="">
-                        </button>
-                        <span class="font-bold text-gray-700 text-lg">0</span>
-                        <button class="text-gray-400 hover:text-blue-500">
-                            <img class="w-8 h-8"
-                                src="https://img.icons8.com/?size=100&id=wWIe68VyU6Qt&format=png&color=FA5252" alt="">
-                        </button>
+                    <div class="flex flex-col items-center gap-1">
+                        <form action="{{ route('questions.vote', $question) }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="type" value="1">
+                            <button type="submit" class="text-gray-400 hover:text-red-500 transition-colors">
+                                <img class="w-8 h-8"
+                                    src="https://img.icons8.com/?size=100&id=p4GKpK6kR11d&format=png&color=FA5252" alt="">
+                            </button>
+                        </form>
+                        <span class="font-bold text-gray-700 text-lg">{{ $question->votes_sum_type ?? 0 }}</span>
+                        <form action="{{ route('questions.vote', $question) }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="type" value="-1">
+                            <button type="submit" class="text-gray-400 hover:text-blue-500 transition-colors">
+                                <img class="w-8 h-8"
+                                    src="https://img.icons8.com/?size=100&id=wWIe68VyU6Qt&format=png&color=FA5252" alt="">
+                            </button>
+                        </form>
                     </div>
 
                     <!-- Question Content -->
@@ -47,7 +55,9 @@
                         <div class="prose max-w-none text-gray-700 mb-6 whitespace-pre-wrap">{{ $question->body }}</div>
 
                         <div class="flex flex-wrap gap-2 mb-6">
-                            <!-- Tags will go here later -->
+                            @foreach ($question->tags as $tag)
+                                <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-md text-sm font-medium">{{ $tag->name }}</span>
+                            @endforeach
                         </div>
 
                         <div class="flex items-center gap-6 text-sm text-gray-500 border-t border-gray-100 pt-4">
@@ -85,14 +95,22 @@
                 @forelse ($question->answers as $answer)
                     <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
                         <div class="flex gap-4">
-                            <div class="flex flex-col items-center gap-2">
-                                <button class="text-gray-400 hover:text-red-500">
-                                    <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=p4GKpK6kR11d&format=png&color=FA5252" alt="">
-                                </button>
-                                <span class="font-bold text-gray-700">0</span>
-                                <button class="text-gray-400 hover:text-blue-500">
-                                    <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=wWIe68VyU6Qt&format=png&color=FA5252" alt="">
-                                </button>
+                            <div class="flex flex-col items-center gap-1">
+                                <form action="{{ route('answers.vote', $answer) }}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="type" value="1">
+                                    <button type="submit" class="text-gray-400 hover:text-red-500 transition-colors">
+                                        <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=p4GKpK6kR11d&format=png&color=FA5252" alt="">
+                                    </button>
+                                </form>
+                                <span class="font-bold text-gray-700">{{ $answer->votes_sum_type ?? 0 }}</span>
+                                <form action="{{ route('answers.vote', $answer) }}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="type" value="-1">
+                                    <button type="submit" class="text-gray-400 hover:text-blue-500 transition-colors">
+                                        <img class="w-6 h-6" src="https://img.icons8.com/?size=100&id=wWIe68VyU6Qt&format=png&color=FA5252" alt="">
+                                    </button>
+                                </form>
                             </div>
 
                             <div class="flex-1">

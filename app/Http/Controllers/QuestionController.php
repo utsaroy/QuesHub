@@ -10,7 +10,10 @@ class QuestionController extends Controller
 {
     public function index()
     {
-        $questions = Question::with('user')->latest()->paginate(10);
+        $questions = Question::with(['user', 'tags'])
+            ->withSum('votes', 'type')
+            ->latest()
+            ->paginate(10);
         return view('feed', compact('questions'));
     }
 
@@ -24,19 +27,49 @@ class QuestionController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'body' => 'required|string',
+            'tags' => 'nullable|string',
         ]);
 
-        $request->user()->questions()->create($validated);
+        $question = $request->user()->questions()->create([
+            'title' => $validated['title'],
+            'body' => $validated['body'],
+        ]);
+
+        if (!empty($validated['tags'])) {
+            $tagNames = explode(',', $validated['tags']);
+            $tagIds = [];
+            foreach ($tagNames as $tagName) {
+                $name = trim($tagName);
+                if (empty($name))
+                    continue;
+
+                $tag = \App\Models\Tag::firstOrCreate(
+                    ['slug' => \Illuminate\Support\Str::slug($name)],
+                    ['name' => $name]
+                );
+                $tagIds[] = $tag->id;
+            }
+            $question->tags()->attach($tagIds);
+        }
 
         return redirect()->route('feed')->with('success', 'Question posted successfully!');
     }
 
     public function show(Question $question)
     {
-        $question->load('user');
-        // We will increment views later, or now
+        $question->load([
+            'user',
+            'tags',
+            'answers' => function ($query) {
+                $query->withSum('votes', 'type');
+            },
+            'answers.user'
+        ]);
+
+        $question->loadSum('votes', 'type');
+
         $question->increment('views');
-        
+
         return view('question', compact('question'));
     }
 }

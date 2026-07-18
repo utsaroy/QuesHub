@@ -29,4 +29,9 @@ class Question extends Model
     {
         return $this->belongsToMany(Tag::class);
     }
+
+    public function votes()
+    {
+        return $this->morphMany(Vote::class, 'votable');
+    }
 }
