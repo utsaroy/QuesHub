@@ -8,12 +8,21 @@ use Illuminate\Support\Facades\Auth;
 
 class QuestionController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $questions = Question::with(['user', 'tags'])
-            ->withSum('votes', 'type')
-            ->latest()
-            ->paginate(10);
+        $query = Question::with(['user', 'tags'])->withSum('votes', 'type');
+
+        if ($search = $request->input('q')) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('body', 'like', "%{$search}%")
+                  ->orWhereHas('tags', function ($q) use ($search) {
+                      $q->where('name', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        $questions = $query->latest()->paginate(10)->appends(['q' => $search]);
         return view('feed', compact('questions'));
     }
 

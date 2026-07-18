@@ -7,7 +7,9 @@
         <!-- Main Feed -->
         <div class="lg:w-3/4">
             <div class="flex items-center justify-between mb-6">
-                <h1 class="text-2xl font-bold text-gray-900">Recent Questions</h1>
+                <h1 class="text-2xl font-bold text-gray-900">
+                    {{ request('q') ? 'Search results for "'.request('q').'"' : 'Recent Questions' }}
+                </h1>
                 <div class="flex gap-2">
                     <button
                         class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-300">Newest</button>

@@ -12,12 +12,14 @@
             <!-- Search Bar (Desktop) -->
             <div class="hidden md:flex flex-1 items-center justify-center px-8">
                 <div class="w-full max-w-lg relative">
-                    <input type="text"
-                        class="w-full bg-gray-100 border-transparent focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-200 rounded-full py-2 pl-10 pr-4 block text-sm transition-colors"
-                        placeholder="Search QuesHub...">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <img class="h-5 w-5 opacity-50" src="https://img.icons8.com/?size=100&id=132&format=png&color=000000" alt="">
-                    </div>
+                    <form action="{{ route('feed') }}" method="GET">
+                        <input type="text" name="q" value="{{ request('q') }}"
+                            class="w-full bg-gray-100 border-transparent focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-200 rounded-full py-2 pl-10 pr-4 block text-sm transition-colors"
+                            placeholder="Search QuesHub...">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <img class="h-5 w-5 opacity-50" src="https://img.icons8.com/?size=100&id=132&format=png&color=000000" alt="">
+                        </div>
+                    </form>
                 </div>
             </div>
 
