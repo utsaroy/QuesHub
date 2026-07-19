@@ -69,16 +69,46 @@
                                 {{ $question->views }} Views
                             </span>
                             @auth
-                                @if(Auth::id() === $question->user_id)
-                                    <form action="{{ route('questions.destroy', $question) }}" method="POST" class="ml-auto" onsubmit="return confirm('Are you sure you want to delete this question?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="flex items-center gap-1 font-medium text-red-500 hover:text-red-700 transition-colors">
-                                            <img class="w-5 h-5" src="https://img.icons8.com/?size=100&id=67884&format=png&color=FA5252" alt="">
-                                            Delete Question
-                                        </button>
-                                    </form>
-                                @endif
+                                <div class="ml-auto flex items-center gap-4">
+                                    @if(Auth::id() !== $question->user_id)
+                                        <div x-data="{ reportOpen: false }" class="relative">
+                                            <button @click="reportOpen = !reportOpen" class="flex items-center gap-1 font-medium text-gray-500 hover:text-red-600 transition-colors">
+                                                <img class="w-4 h-4 opacity-50 hover:opacity-100" src="https://img.icons8.com/?size=100&id=83281&format=png&color=000000" alt="">
+                                                Report
+                                            </button>
+                                            
+                                            <div x-show="reportOpen" @click.away="reportOpen = false" x-transition class="absolute right-0 mt-2 w-64 bg-white border border-gray-200 shadow-lg rounded-md p-4 z-10" style="display: none;">
+                                                <h4 class="font-bold text-sm mb-2 text-gray-800">Report Question</h4>
+                                                <form action="{{ route('reports.store') }}" method="POST">
+                                                    @csrf
+                                                    <input type="hidden" name="reportable_id" value="{{ $question->id }}">
+                                                    <input type="hidden" name="reportable_type" value="App\Models\Question">
+                                                    <select name="reason" class="w-full text-sm border-gray-300 rounded-md mb-3 focus:ring-red-500 focus:border-red-500">
+                                                        <option value="Spam">Spam</option>
+                                                        <option value="Inappropriate Content">Inappropriate Content</option>
+                                                        <option value="Harassment">Harassment</option>
+                                                    </select>
+                                                    <button type="submit" class="w-full bg-red-600 text-white text-xs font-bold py-2 rounded-md hover:bg-red-700 transition-colors">Submit Report</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    @endif
+
+                                    @if(Auth::id() === $question->user_id)
+                                        <a href="{{ route('questions.edit', $question) }}" class="flex items-center gap-1 font-medium text-red-500 hover:text-red-700 transition-colors">
+                                            <img class="w-5 h-5" src="https://img.icons8.com/?size=100&id=W7UQ9QQsQFbF&format=png&color=FA5252" alt="">
+                                            Edit
+                                        </a>
+                                        <form action="{{ route('questions.destroy', $question) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this question?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="flex items-center gap-1 font-medium text-red-500 hover:text-red-700 transition-colors">
+                                                <img class="w-5 h-5" src="https://img.icons8.com/?size=100&id=67884&format=png&color=FA5252" alt="">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    @endif
+                                </div>
                             @endauth
                         </div>
                     </div>
@@ -92,10 +122,10 @@
                 </div>
             @endif
 
-            <h2 class="text-xl font-bold text-gray-900 mb-4">{{ $question->answers->count() }} Answers</h2>
+            <h2 class="text-xl font-bold text-gray-900 mb-4">{{ $answers->total() }} Answers</h2>
 
             <div class="space-y-6 mb-8">
-                @forelse ($question->answers as $answer)
+                @forelse ($answers as $answer)
                     <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
                         <div class="flex gap-4">
                             <div class="flex flex-col items-center gap-1">
@@ -152,7 +182,35 @@
 
                                 <div class="flex gap-4 text-xs font-medium text-gray-500 mt-2">
                                     @auth
+                                        @if(Auth::id() !== $answer->user_id)
+                                            <div x-data="{ reportOpen: false }" class="relative">
+                                                <button @click="reportOpen = !reportOpen" class="hover:text-red-600 transition-colors text-gray-500 flex items-center gap-1">
+                                                    <img class="w-4 h-4 opacity-50 hover:opacity-100" src="https://img.icons8.com/?size=100&id=83281&format=png&color=000000" alt="">
+                                                    Report
+                                                </button>
+                                                
+                                                <div x-show="reportOpen" @click.away="reportOpen = false" x-transition class="absolute left-0 mt-2 w-64 bg-white border border-gray-200 shadow-lg rounded-md p-4 z-10" style="display: none;">
+                                                    <h4 class="font-bold text-sm mb-2 text-gray-800">Report Answer</h4>
+                                                    <form action="{{ route('reports.store') }}" method="POST">
+                                                        @csrf
+                                                        <input type="hidden" name="reportable_id" value="{{ $answer->id }}">
+                                                        <input type="hidden" name="reportable_type" value="App\Models\Answer">
+                                                        <select name="reason" class="w-full text-xs border-gray-300 rounded-md mb-3 focus:ring-red-500 focus:border-red-500">
+                                                            <option value="Spam">Spam</option>
+                                                            <option value="Inappropriate Content">Inappropriate Content</option>
+                                                            <option value="Harassment">Harassment</option>
+                                                        </select>
+                                                        <button type="submit" class="w-full bg-red-600 text-white text-xs font-bold py-1.5 rounded-md hover:bg-red-700 transition-colors">Submit</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        @endif
+
                                         @if(Auth::id() === $answer->user_id)
+                                            <a href="{{ route('answers.edit', $answer) }}" class="hover:text-red-600 transition-colors text-red-500 flex items-center gap-1">
+                                                <img class="w-4 h-4" src="https://img.icons8.com/?size=100&id=W7UQ9QQsQFbF&format=png&color=FA5252" alt="">
+                                                Edit
+                                            </a>
                                             <form action="{{ route('answers.destroy', $answer) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this answer?');">
                                                 @csrf
                                                 @method('DELETE')
@@ -173,6 +231,12 @@
                     </div>
                 @endforelse
             </div>
+            
+            @if ($answers->hasPages())
+                <div class="mb-8">
+                    {{ $answers->links() }}
+                </div>
+            @endif
 
             <!-- Write Answer Form -->
             <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">

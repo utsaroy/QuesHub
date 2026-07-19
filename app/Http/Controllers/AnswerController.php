@@ -22,6 +22,32 @@ class AnswerController extends Controller
         return redirect()->route('questions.show', $question)->with('success', 'Answer posted successfully!');
     }
 
+    public function edit(Answer $answer)
+    {
+        if (\Illuminate\Support\Facades\Auth::id() !== $answer->user_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        return view('answers.edit', compact('answer'));
+    }
+
+    public function update(Request $request, Answer $answer)
+    {
+        if (\Illuminate\Support\Facades\Auth::id() !== $answer->user_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $validated = $request->validate([
+            'body' => 'required|string',
+        ]);
+
+        $answer->update([
+            'body' => $validated['body'],
+        ]);
+
+        return redirect()->route('questions.show', $answer->question_id)->with('success', 'Answer updated successfully!');
+    }
+
     public function destroy(Answer $answer)
     {
         if (\Illuminate\Support\Facades\Auth::id() !== $answer->user_id) {

@@ -87,19 +87,72 @@ class QuestionController extends Controller
     {
         $question->load([
             'user',
-            'tags',
-            'answers' => function ($query) {
-                $query->orderByDesc('is_best_answer')
-                      ->withSum('votes', 'type');
-            },
-            'answers.user'
+            'tags'
         ]);
+        
+        $answers = $question->answers()
+            ->with('user')
+            ->orderByDesc('is_best_answer')
+            ->withSum('votes', 'type')
+            ->latest()
+            ->paginate(10);
 
         $question->loadSum('votes', 'type');
 
-        $question->increment('views');
+        $sessionKey = 'viewed_question_' . $question->id;
+        if (!session()->has($sessionKey)) {
+            $question->increment('views');
+            session()->put($sessionKey, true);
+        }
 
-        return view('question', compact('question'));
+        return view('question', compact('question', 'answers'));
+    }
+
+    public function edit(Question $question)
+    {
+        if (\Illuminate\Support\Facades\Auth::id() !== $question->user_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        return view('questions.edit', compact('question'));
+    }
+
+    public function update(Request $request, Question $question)
+    {
+        if (\Illuminate\Support\Facades\Auth::id() !== $question->user_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'body' => 'required|string',
+            'tags' => 'nullable|string',
+        ]);
+
+        $question->update([
+            'title' => $validated['title'],
+            'body' => $validated['body'],
+        ]);
+
+        if (isset($validated['tags'])) {
+            $tagNames = explode(',', $validated['tags']);
+            $tagIds = [];
+            foreach ($tagNames as $tagName) {
+                $name = trim($tagName);
+                if (empty($name)) continue;
+
+                $tag = \App\Models\Tag::firstOrCreate(
+                    ['slug' => \Illuminate\Support\Str::slug($name)],
+                    ['name' => $name]
+                );
+                $tagIds[] = $tag->id;
+            }
+            $question->tags()->sync($tagIds);
+        } else {
+            $question->tags()->detach();
+        }
+
+        return redirect()->route('questions.show', $question)->with('success', 'Question updated successfully!');
     }
 
     public function destroy(Question $question)

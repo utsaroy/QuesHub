@@ -31,6 +31,9 @@
                 <div class="hidden md:flex items-center gap-4 text-sm font-medium">
                     <a href="{{ route('feed') }}" class="text-gray-600 hover:text-gray-900 transition-colors">Feed</a>
                     @auth
+                        @if(Auth::user()->isAdmin())
+                            <a href="{{ route('admin.reports') }}" class="text-red-600 hover:text-red-900 transition-colors font-bold">Reports</a>
+                        @endif
                         <a href="{{ route('users.show', Auth::user()) }}" class="text-gray-600 hover:text-gray-900 transition-colors flex items-center gap-2">
                             <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=random" alt="Avatar" class="w-6 h-6 rounded-full">
                             {{ Auth::user()->name }}

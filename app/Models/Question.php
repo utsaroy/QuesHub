@@ -34,4 +34,9 @@ class Question extends Model
     {
         return $this->morphMany(Vote::class, 'votable');
     }
+
+    public function reports()
+    {
+        return $this->morphMany(Report::class, 'reportable');
+    }
 }
