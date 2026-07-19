@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'admin' => \App\Http\Middleware\IsAdmin::class,
+            'moderate' => \App\Http\Middleware\ModerateContent::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

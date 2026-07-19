@@ -73,7 +73,7 @@
                                     @if(Auth::id() !== $question->user_id)
                                         <div x-data="{ reportOpen: false }" class="relative">
                                             <button @click="reportOpen = !reportOpen" class="flex items-center gap-1 font-medium text-gray-500 hover:text-red-600 transition-colors">
-                                                <img class="w-4 h-4 opacity-50 hover:opacity-100" src="https://img.icons8.com/?size=100&id=83281&format=png&color=000000" alt="">
+                                                <img class="w-4 h-4 opacity-75 hover:opacity-100" src="https://img.icons8.com/?size=100&id=59782&format=png&color=FA5252" alt="">
                                                 Report
                                             </button>
                                             
@@ -185,7 +185,7 @@
                                         @if(Auth::id() !== $answer->user_id)
                                             <div x-data="{ reportOpen: false }" class="relative">
                                                 <button @click="reportOpen = !reportOpen" class="hover:text-red-600 transition-colors text-gray-500 flex items-center gap-1">
-                                                    <img class="w-4 h-4 opacity-50 hover:opacity-100" src="https://img.icons8.com/?size=100&id=83281&format=png&color=000000" alt="">
+                                                    <img class="w-4 h-4 opacity-75 hover:opacity-100" src="https://img.icons8.com/?size=100&id=59782&format=png&color=FA5252" alt="">
                                                     Report
                                                 </button>
                                                 

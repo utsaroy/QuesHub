@@ -13,15 +13,15 @@ use App\Http\Controllers\VoteController;
 
 Route::get('/feed', [QuestionController::class, 'index'])->middleware(['auth', 'verified'])->name('feed');
 Route::get('/questions/create', [QuestionController::class, 'create'])->middleware(['auth', 'verified'])->name('questions.create');
-Route::post('/questions', [QuestionController::class, 'store'])->middleware(['auth', 'verified'])->name('questions.store');
+Route::post('/questions', [QuestionController::class, 'store'])->middleware(['auth', 'verified', 'moderate'])->name('questions.store');
 Route::get('/questions/{question}', [QuestionController::class, 'show'])->middleware(['auth', 'verified'])->name('questions.show');
 Route::get('/questions/{question}/edit', [QuestionController::class, 'edit'])->middleware(['auth', 'verified'])->name('questions.edit');
-Route::put('/questions/{question}', [QuestionController::class, 'update'])->middleware(['auth', 'verified'])->name('questions.update');
+Route::put('/questions/{question}', [QuestionController::class, 'update'])->middleware(['auth', 'verified', 'moderate'])->name('questions.update');
 Route::delete('/questions/{question}', [QuestionController::class, 'destroy'])->middleware(['auth', 'verified'])->name('questions.destroy');
 
-Route::post('/questions/{question}/answers', [AnswerController::class, 'store'])->middleware(['auth', 'verified'])->name('answers.store');
+Route::post('/questions/{question}/answers', [AnswerController::class, 'store'])->middleware(['auth', 'verified', 'moderate'])->name('answers.store');
 Route::get('/answers/{answer}/edit', [AnswerController::class, 'edit'])->middleware(['auth', 'verified'])->name('answers.edit');
-Route::put('/answers/{answer}', [AnswerController::class, 'update'])->middleware(['auth', 'verified'])->name('answers.update');
+Route::put('/answers/{answer}', [AnswerController::class, 'update'])->middleware(['auth', 'verified', 'moderate'])->name('answers.update');
 Route::delete('/answers/{answer}', [AnswerController::class, 'destroy'])->middleware(['auth', 'verified'])->name('answers.destroy');
 Route::patch('/answers/{answer}/best', [AnswerController::class, 'markBest'])->middleware(['auth', 'verified'])->name('answers.best');
 
